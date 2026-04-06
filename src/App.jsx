@@ -6,9 +6,11 @@ import UseCases from './components/UseCases';
 import Pricing from './components/Pricing';
 import CallToAction from './components/CallToAction';
 import Footer from './components/Footer';
+import { ThemeProvider } from './ThemeContext';
 
 function App() {
     return (
+        <ThemeProvider>
         <div className="app">
             <Navbar />
             <main>
@@ -21,6 +23,7 @@ function App() {
             </main>
             <Footer />
         </div>
+        </ThemeProvider>
     );
 }
 

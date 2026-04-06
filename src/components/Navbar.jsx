@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { NAV_LINKS, BRAND } from '../data/navigation';
+import { useTheme } from '../ThemeContext';
 
 function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
+    const { theme, toggleTheme } = useTheme();
 
     return (
         <header className="navbar" role="banner">
@@ -39,6 +41,18 @@ function Navbar() {
                             </li>
                         ))}
                     </ul>
+                    <button
+                        type="button"
+                        className="navbar__theme-toggle"
+                        onClick={toggleTheme}
+                        aria-label={theme === 'light' ? '切換為深色模式' : '切換為淺色模式'}
+                        aria-pressed={theme === 'light'}
+                        title={theme === 'light' ? '深色模式' : '淺色模式'}
+                    >
+                        <span className="navbar__theme-icon" aria-hidden="true">
+                            {theme === 'light' ? '☾' : '☀'}
+                        </span>
+                    </button>
                     <a href="#demo" className="btn btn--primary btn--sm navbar__cta">
                         預約 Demo
                     </a>
